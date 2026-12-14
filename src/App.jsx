@@ -8,6 +8,7 @@ import ResetPage from "./pages/ResetPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import CourseHub from "./pages/CourseHub.jsx";
+import Teachers from "./pages/Teachers.jsx";
 
 const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
@@ -100,7 +101,7 @@ export default function App() {
 
   useEffect(() => {
     const course = courses[route.page];
-    const names = { home: "", login: route.sub === "register" ? "Create an account" : "Sign in", dashboard: "My progress", reset: "Reset your password", privacy: "Privacy policy", terms: "Terms of use" };
+    const names = { home: "", login: route.sub === "register" ? "Create an account" : "Sign in", dashboard: "My progress", reset: "Reset your password", privacy: "Privacy policy", terms: "Terms of use", teachers: "For teachers" };
     const tabNames = { tests: "Practice exams", quiz: "Custom quiz", frq: "FRQ practice", notes: "Unit notes", tips: "Tips" };
     const part = course ? `${course.short} ${tabNames[route.sub] || "Practice exams"}` : names[route.page] ?? "Page not found";
     document.title = part ? `${part} | AP Study Path` : "AP Study Path: AP CSP, CSA and Cyber practice";
@@ -172,6 +173,8 @@ export default function App() {
     content = <TermsPage />;
   } else if (route.page === "reset") {
     content = <ResetPage key={route.sub || "code"} token={route.sub} />;
+  } else if (route.page === "teachers") {
+    content = <Teachers />;
   } else if (route.page === "dashboard") {
     content = <Dashboard />;
   } else if (Object.hasOwn(courses, route.page)) {
@@ -210,7 +213,8 @@ export default function App() {
         <main id="main" tabIndex={-1}>{content}</main>
         <footer className="site-footer">
           <p>AP Study Path: free practice for AP CSP, AP CSA, and AP Cybersecurity. AP® is a trademark registered by the College Board, which is not affiliated with and does not endorse this site.</p>
-          <nav className="footer-links" aria-label="Legal">
+          <nav className="footer-links" aria-label="More">
+            <a href="#/teachers">For teachers</a>
             <a href="#/privacy">Privacy policy</a>
             <a href="#/terms">Terms of use</a>
           </nav>

@@ -102,6 +102,7 @@ export default function Home() {
             <p>Write a free response and get it {backend.aiGrading ? "graded by AI" : "scored"} with specific fixes. <strong>Why:</strong> FRQs are a big part of your score, and feedback shows exactly which rubric points you're missing.</p>
           </li>
         </ol>
+        <p className="home-teacher-note">Teaching AP CS? <a className="link-btn inline" href="#/teachers">Share AP Study Path with your class</a>.</p>
         {!user && backend.available && (
           <div className="home-account-cta">
             <p><strong>Save your progress on every device.</strong> A free account keeps your scores{backend.aiGrading ? " and unlocks AI grading for FRQs" : ""}.</p>
